@@ -25,6 +25,7 @@ def get_main_menu_keyboard():
             InlineKeyboardButton("🌐 Network", callback_data="network"),
         ],
         [InlineKeyboardButton("⏱ Uptime", callback_data="uptime")],
+        [InlineKeyboardButton("➕ Add Server", callback_data="add_server")],
     ]
 
     return InlineKeyboardMarkup(keyboard)

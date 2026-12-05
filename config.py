@@ -12,6 +12,7 @@ load_dotenv(BASE_DIR / ".env")
 
 # تنظیمات ربات تلگرام
 BOT_TOKEN = os.getenv("BOT_TOKEN")
+ENCRYPTION_KEY = os.getenv("ENCRYPTION_KEY")
 
 ADMIN_ID = os.getenv("ADMIN_ID")
 ADMIN_ID = int(ADMIN_ID) if ADMIN_ID else None

@@ -8,6 +8,7 @@ from telegram.ext import (
 from config import BOT_TOKEN
 from handlers.menu import start, button_handler
 from core.database import init_db
+from handlers.server_management import get_server_conversation
 
 
 def main():
@@ -18,6 +19,7 @@ def main():
     app = Application.builder().token(BOT_TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(get_server_conversation())
     app.add_handler(CallbackQueryHandler(button_handler))
 
     print("ServerBot is running...")

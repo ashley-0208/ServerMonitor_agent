@@ -1,0 +1,66 @@
+
+import sqlite3
+from config import DATABASE_PATH
+
+
+def get_connection():
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+def init_db():
+    with get_connection() as connection:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS servers (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                host TEXT NOT NULL,
+                port INTEGER DEFAULT 22,
+                username TEXT NOT NULL,
+                auth_type TEXT DEFAULT 'key',
+                ssh_key_path TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+
+def add_server(name, host, username, port=22,
+               auth_type="key", ssh_key_path=None):
+
+    with get_connection() as connection:
+        cursor = connection.execute("""
+            INSERT INTO servers
+            (name, host, username, port, auth_type, ssh_key_path)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (name, host, username, port, auth_type, ssh_key_path))
+
+        return cursor.lastrowid
+
+
+def get_all_servers():
+    with get_connection() as connection:
+        cursor = connection.execute("""
+            SELECT * FROM servers ORDER BY id
+        """)
+
+        return [dict(row) for row in cursor.fetchall()]
+
+
+def get_server(server_id):
+    with get_connection() as connection:
+        cursor = connection.execute("""
+            SELECT * FROM servers WHERE id = ?
+        """, (server_id,))
+
+        row = cursor.fetchone()
+        return dict(row) if row else None
+
+
+def delete_server(server_id):
+    with get_connection() as connection:
+        cursor = connection.execute("""
+            DELETE FROM servers WHERE id = ?
+        """, (server_id,))
+
+        return cursor.rowcount > 0

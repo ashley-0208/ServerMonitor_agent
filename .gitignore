@@ -1,23 +1,38 @@
 
-# Python virtual environments
-.venv/
-.venv312/
-venv/
-
 # Environment variables and secrets
 .env
+.env.*
+
+# Python virtual environments
+.venv/
+.venv*/
+venv/
 
 # Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 
-# IDE
-.idea/
+# Database
+data/
+*.db
+*.sqlite
+*.sqlite3
 
 # Logs
 logs/
 *.log
 
-# Database
-*.db
-*.sqlite3
+# SSH keys and host data
+*.pem
+*.key
+id_rsa
+id_ed25519
+known_hosts
+
+# IDE
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

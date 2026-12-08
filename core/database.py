@@ -123,3 +123,50 @@ def delete_server(server_id):
         """, (server_id,))
 
         return cursor.rowcount > 0
+
+
+def update_server(
+    server_id,
+    name,
+    host,
+    username,
+    port=22,
+    password=None
+):
+    with get_connection() as connection:
+        if password:
+            encrypted_password = encrypt_password(password)
+
+            cursor = connection.execute("""
+                UPDATE servers
+                SET name = ?,
+                    host = ?,
+                    username = ?,
+                    port = ?,
+                    encrypted_password = ?
+                WHERE id = ?
+            """, (
+                name,
+                host,
+                username,
+                port,
+                encrypted_password,
+                server_id
+            ))
+        else:
+            cursor = connection.execute("""
+                UPDATE servers
+                SET name = ?,
+                    host = ?,
+                    username = ?,
+                    port = ?
+                WHERE id = ?
+            """, (
+                name,
+                host,
+                username,
+                port,
+                server_id
+            ))
+
+        return cursor.rowcount > 0
